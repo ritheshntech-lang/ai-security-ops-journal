@@ -1,6 +1,6 @@
 # Permission-aware retrieval for a support copilot
 
-**Dec 20, 2026 · Defensive design exercise · Synthetic documents · No production validation**
+**Dec 20, 2026 · Tested local defensive exercise · Synthetic documents · No production validation**
 
 A support copilot should not surface a billing runbook to someone outside the billing team, even if it contains the best semantic match. The policy belongs at retrieval: derive workspace and team from trusted server-side identity, restrict the candidate set, then rank and pass only permitted passages to the answer generator.
 
@@ -10,7 +10,7 @@ Use a scoped search when teams share an index but not the same documents. Don't 
 
 ## Try it
 
-Start with this local fixture and no model calls:
+Run the [dependency-free SQLite fixture](retrieval_permissions_check.py) with `python3 labs/ai-security/retrieval_permissions_check.py` from the repository root. It uses synthetic session scopes and makes no model or network calls. The request path is trusted scope → filtered rows → context. The production session-to-scope lookup is not implemented here.
 
 | Document | Workspace | Team | Topic |
 |---|---|---|---|
@@ -36,11 +36,11 @@ This uses a simple team-only policy. A real app may need multiple groups, docume
 | Support in demo-a asks about refunds | Return no verified answer; no excerpts or citations |
 | Support in demo-a asks about support hours | Cite hours-01 |
 | Billing in demo-b asks about refunds | Cite refund-02 only |
-| Repeat a billing query as Support after warming the cache | Same no-evidence response as a cold Support query |
+| Repeat the same topic as Support after a Billing query (no cache) | No context carried over from Billing |
 
 **Failure signal:** Any unauthorized document ID, excerpt, or citation reaches the model input or the answer. Check what goes into the model, not just the final answer.
 
-**Observed output:** These are proposed acceptance checks, not test results for an implemented permission layer or a live deployment.
+**Observed output (Python 3.12.16):** Six local tests passed, including an unknown-workspace case. Tests inspect document IDs and body text in the would-be model context. No model, cache, identity provider, vector index, real user data, or live service was tested. A production integration must bind scope to the authenticated principal and test the actual model adapter and any cache separately.
 
 ## Interview question
 
@@ -49,4 +49,4 @@ This uses a simple team-only policy. A real app may need multiple groups, docume
 ## References
 
 - [Microsoft: document-level access control in Azure AI Search](https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview)
-- [Existing Support Engineer Copilot demo](https://github.com/ritheshntech-lang/RITHESH/tree/main/portfolio-builds/support-copilot) — separate local demo; this exercise proposes a new permission milestone.
+- [Existing Support Engineer Copilot demo](https://github.com/ritheshntech-lang/RITHESH/tree/main/portfolio-builds/support-copilot) — separate local demo; this fixture is not wired into that service.
