@@ -32,3 +32,20 @@ Both modes handed off a covered query about replacement Kubernetes Pods failing 
 **Interview question:** What can improve recall without improving user outcomes? A ranking change can place more relevant documents in the top three while the answer gate still abstains, or while near-match unsupported requests get an unwarranted answer. Check both outcomes on the same labeled questions.
 
 Reference: [NIST TREC test collections and relevance judgments](https://trec.nist.gov/howto.html).
+
+## Dec 22 follow-up: trace the failure before tuning
+
+**Observed with the same committed Python implementation and runbooks, unchanged thresholds.** The table shows the leading result, score, lead over second place, and actual decision for two frozen queries. Scores are rounded for display.
+
+| Query | Mode | First result | Score | Lead | Decision |
+| --- | --- | --- | ---: | ---: | --- |
+| Replacement Pods never become ready | Vector | RB-06 | 0.0747 | 0.0085 | Handoff |
+| Replacement Pods never become ready | Hybrid | RB-04 | 0.3228 | 0.2982 | Handoff |
+| Exact maxSurge for three Pods | Vector | RB-04 | 0.2399 | 0.1639 | Answered (incorrect) |
+| Exact maxSurge for three Pods | Hybrid | RB-04 | 0.4180 | 0.3929 | Answered (incorrect) |
+
+For the supported readiness question, RB-04 appears third in vector and first in hybrid. Hybrid matches two of seven distinct query terms (0.2857 coverage) and has a clear lead, but its 0.3228 score is below the 0.33 minimum. Vector ranks a document with zero matching terms first, so it fails the match and score checks. For the unsupported exact-value question, the same two-of-seven coverage and a stronger score pass both gates even though RB-04 contains no maxSurge setting. The returned passage is real but the answer is not responsive to the requested fact.
+
+**Proposed next check (not implemented):** distinguish a requested concrete parameter/value from a related topic. The evidence should include the requested fact before returning an answer. Avoid treating a score threshold as an entailment or authorization check. Do not tune the threshold on these now-inspected questions and call them a blind test. Preserve the observed baseline, design a separate development fixture, then evaluate on unseen labeled examples.
+
+Reproduction from the [copilot source](https://github.com/ritheshntech-lang/RITHESH/blob/main/portfolio-builds/support-copilot/copilot.py): use `Search().rank(question, mode)` to inspect scores, coverage and matched terms, and `Search().run(question, mode)` for the final citation state. No API boundary, authentication or live production behavior was exercised in this follow-up.
