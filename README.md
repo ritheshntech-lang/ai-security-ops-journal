@@ -6,6 +6,8 @@ Small, reproducible exercises for building, securing and operating AI systems. E
 
 - **2026-12-20:** [Permission-aware retrieval for a support copilot](labs/ai-security/retrieval-permissions.md) — a two-team fixture for testing access boundaries.
 
+- **2026-12-22:** [Support Copilot HTTP access-boundary fixture](labs/ai-security/support-copilot-http-scope.md) — tested 252 synthetic HTTP responses; no out-of-scope citations or passages in the test matrix. Not production authentication.
+
 ## AI evaluation
 
 - **2026-12-21:** [Retrieval evaluation: paraphrases and near misses](labs/ai-security/retrieval-evaluation-near-misses.md) — observed ranking, citation, and handoff results from twenty synthetic cases.
