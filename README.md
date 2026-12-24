@@ -8,6 +8,8 @@ Small, reproducible exercises for building, securing and operating AI systems. E
 
 - **2026-12-22:** [Support Copilot HTTP access-boundary fixture](labs/ai-security/support-copilot-http-scope.md) — tested 252 synthetic HTTP responses; no out-of-scope citations or passages in the test matrix. Not production authentication.
 
+- **2026-12-24:** [Synthetic incident triage input integrity](labs/ai-security/incident-triage-input-integrity.md) — 10 local tests passed, including 120 event-order permutations; no live telemetry or remediation.
+
 ## AI evaluation
 
 - **2026-12-21:** [Retrieval evaluation: paraphrases and near misses](labs/ai-security/retrieval-evaluation-near-misses.md) — observed ranking, citation, and handoff results from twenty synthetic cases.
