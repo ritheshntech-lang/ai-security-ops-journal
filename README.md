@@ -16,6 +16,10 @@ Small, reproducible exercises for building, securing and operating AI systems. E
 
 - **2026-12-21:** [Retrieval evaluation: paraphrases and near misses](labs/ai-security/retrieval-evaluation-near-misses.md) — observed ranking, citation, and handoff results from twenty synthetic cases.
 
+## AIOps and reliability
+
+- **2026-12-26:** [Webhook telemetry reconciliation](labs/aiops/webhook-telemetry-reconciliation.md) — 16 local SQLite tests; missing simulated failure detected against retained unique job state. No live collector.
+
 ## Existing demos
 
 [Portfolio engineering labs and verification](https://github.com/ritheshntech-lang/RITHESH/tree/main/portfolio-builds)
