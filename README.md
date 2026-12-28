@@ -22,6 +22,8 @@ Small, reproducible exercises for building, securing and operating AI systems. E
 
 - **2026-12-26:** [Webhook telemetry reconciliation](labs/aiops/webhook-telemetry-reconciliation.md) — 16 local SQLite tests; missing simulated failure detected against retained unique job state. No live collector.
 
+- **2026-12-28:** [Offline sender outbox rehearsal](labs/aiops/offline-sender-outbox.md) — 22 local tests; same ID after restart and lost gateway reply, one synthetic CRM record. ACK is not delivery.
+
 ## Existing demos
 
 [Portfolio engineering labs and verification](https://github.com/ritheshntech-lang/RITHESH/tree/main/portfolio-builds)
