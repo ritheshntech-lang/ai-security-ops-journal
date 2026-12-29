@@ -14,6 +14,8 @@ Small, reproducible exercises for building, securing and operating AI systems. E
 
 - **2026-12-27:** [MCP session ownership policy rehearsal](labs/ai-security/mcp-session-policy.md) — 18 local tests, including 12 new policy tests; mismatched ownership or scope stops before lookup. No transport authentication.
 
+- **2026-12-29:** [Task-scoped tool authorization rehearsal](labs/ai-security/task-scoped-ticket-policy.md) — 33 local tests; ticket-summary read only, denied proposals stop before invocation, zero mock writes. Not transport authorization.
+
 ## AI evaluation
 
 - **2026-12-21:** [Retrieval evaluation: paraphrases and near misses](labs/ai-security/retrieval-evaluation-near-misses.md) — observed ranking, citation, and handoff results from twenty synthetic cases.
